@@ -53,9 +53,9 @@
   }
 
   /* ---------- steps ---------- */
-  .steps{ margin-top:20px; padding:16px 16px 15px; }
+  .steps{ margin-top:20px; padding:16px 16px 16px; }
   .steps-title{ font-size:12.5px; font-weight:700; color:#B08F7D; letter-spacing:0.02em; margin:0 0 11px 2px; }
-  .steps ol{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .steps ol{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px; }
   .steps li{ display:flex; align-items:flex-start; gap:10px; font-size:13.5px; line-height:1.5; color:#4F4138; }
   .steps .num{
     flex:none; width:23px; height:23px; margin-top:1px; border-radius:50%;
@@ -63,6 +63,22 @@
     display:flex; align-items:center; justify-content:center; line-height:1;
   }
   .steps b{ font-weight:700; color:var(--ink); }
+  .steps .mini{
+    display:block; margin-top:2px; font-size:12px; line-height:1.45; color:#8A7668;
+  }
+  .steps code{
+    font-family:inherit; font-size:12.5px; font-weight:600; color:#6B5B50;
+    background:var(--soft); border:1px solid var(--line-soft); border-radius:6px; padding:1px 5px;
+    white-space:nowrap;
+  }
+  .guide-link{
+    display:flex; align-items:center; justify-content:center; min-height:46px;
+    margin-top:14px; padding:0 14px; border-radius:12px; text-decoration:none;
+    background:#FFF8FB; border:1px solid #F4D3E2; color:#D64783;
+    font-size:13.5px; font-weight:700; letter-spacing:-0.01em;
+    transition:transform .12s ease; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  }
+  .guide-link:active{ transform:scale(0.985); }
 
   /* ---------- prompt cards ---------- */
   .prompt-card{
@@ -179,7 +195,8 @@
   .toast{
     position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
     transform:translate(-50%, 16px); opacity:0; pointer-events:none; z-index:99;
-    max-width:calc(100vw - 32px); padding:13px 18px; border-radius:999px;
+    width:max-content; max-width:calc(100vw - 32px);
+    padding:11px 18px; border-radius:14px;
     background:#2E241E; color:#FFFCF2; font-size:13.5px; font-weight:600; line-height:1.4;
     letter-spacing:-0.01em; text-align:center; word-break:keep-all;
     box-shadow:0 10px 28px rgba(46,36,30,0.28);
@@ -187,7 +204,7 @@
   }
   .toast.show{ opacity:1; transform:translate(-50%, 0); }
   @media (prefers-reduced-motion: reduce){
-    .copy-btn, .pdf-btn, .toast, details.preview summary::after{ transition:none; }
+    .copy-btn, .pdf-btn, .guide-link, .toast, details.preview summary::after{ transition:none; }
   }
 </style>
 </head>
@@ -200,13 +217,14 @@
     <p class="sub">챗GPT · 제미나이용 · 원탭 복사 &amp; PDF 무료 배포</p>
   </header>
 
-  <section class="steps card" aria-label="사용 방법">
-    <div class="steps-title">이렇게 쓰면 돼요</div>
+  <section class="steps card" aria-label="사용 방법 · 만세력 캡처하는 법">
+    <div class="steps-title">이렇게 쓰면 돼요 · 만세력 캡처하는 법</div>
     <ol>
-      <li><span class="num">1</span><div><b>포스텔러 만세력</b>에서 생년월일시 캡처</div></li>
-      <li><span class="num">2</span><div>아래 원하는 모드 <b>복사</b></div></li>
-      <li><span class="num">3</span><div><b>챗GPT·제미나이</b>에 캡처 사진 + 프롬프트 붙여넣기</div></li>
+      <li><span class="num">1</span><div><b>포스텔러 만세력</b>(<code>pro.forceteller.com</code> 또는 앱) 접속 → <b>이름·성별·생년월일시</b>(양력/음력) 입력<span class="mini">시간을 모르면 ‘시간 모름’ 체크</span></div></li>
+      <li><span class="num">2</span><div>결과 화면의 <b>사주 원국 8글자 표</b>(천간·지지)가 한눈에 다 보이게 <b>캡처</b><span class="mini">십성·지장간까지 같이 보이면 더 정확해요!</span></div></li>
+      <li><span class="num">3</span><div>아래에서 원하는 모드 <b>복사</b> → <b>챗GPT·제미나이</b>에 <b>캡처 사진 + 프롬프트</b> 붙여넣기!</div></li>
     </ol>
+    <a class="guide-link" href="https://pro.forceteller.com/" target="_blank" rel="noopener">포스텔러 만세력 열기 ↗</a>
   </section>
 
   <section class="prompt-card card v1" id="mode-friend" aria-labelledby="title-v1">
@@ -353,7 +371,7 @@
         if (!text) return;
         copyText(text).then(function (ok) {
           if (ok) {
-            showToast("복사 완료! 챗GPT·제미나이에 바로 붙여넣기 하세요 ✨");
+            showToast("복사 완료! 챗GPT·제미나이에 붙여넣기 ✨");
             btn.classList.add("copied");
             btn.textContent = "복사됨 ✓";
             clearTimeout(btnTimers[n]);
@@ -362,7 +380,7 @@
               btn.textContent = "복사하기";
             }, 2200);
           } else {
-            showToast("복사가 안 됐어요. 미리보기를 길게 눌러 직접 복사해 주세요 🙏");
+            showToast("복사가 안 됐어요. 미리보기를 길게 눌러 복사해 주세요 🙏");
             var pre = document.getElementById("preview" + n);
             var det = pre && pre.parentNode;
             if (det && det.tagName === "DETAILS") det.open = true;
